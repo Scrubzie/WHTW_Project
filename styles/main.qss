@@ -22,7 +22,11 @@ QPushButton:hover {
 QPushButton[active="true"] {
     background-color: #2563EB;
     color: white;
-    font-weight: bold;
+}
+
+QPushButton:checked {
+    background-color: #2563EB;
+    color: white;
 }
 
 /* Left sidebar */
@@ -66,4 +70,24 @@ QPushButton[active="true"] {
     background-color: #111c29;
     border: 1px solid #26384b;
     border-radius: 6px;
+}
+
+#ship_list_title, #ship_list_vessels_title {
+    background-color: transparent;
+}
+
+QPushButton#ship_list_item {
+    background-color: transparent;
+    border: none;
+    border-bottom: 1px solid #293747;
+    text-align: left;
+}
+
+QPushButton#ship_list_item:hover {
+    background-color: #1C2B3B;
+}
+
+QPushButton#ship_list_item:checked {
+    background-color: #183B38;
+    border: 1px solid #C5A66A;
 }
