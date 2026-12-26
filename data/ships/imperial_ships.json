@@ -9,6 +9,7 @@
       "points": 35,
       "main_icon": "assets/images/spear_black.png",
       "sub_icon": "assets/images/ordance_black.png",
+      "sub_icon_color": "#C5A66A",
 
       "stats": {
         "hits": 2,
@@ -47,7 +48,8 @@
       "class": "Escort",
       "points": 40,
       "main_icon": "assets/images/spear_black.png",
-      "sub_icon": "assets/images/ordance_black.png",
+      "sub_icon": "assets/images/lance_black.png",
+      "sub_icon_color": "#A96868",
 
       "stats": {
         "hits": 2,

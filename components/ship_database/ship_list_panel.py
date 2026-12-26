@@ -93,6 +93,7 @@ class ShipListPanel(QFrame):
         self.button_all = QPushButton("All")
         self.button_all.setObjectName("ship_list_button_all")
         self.button_all.setCheckable(True)
+        self.button_all.setChecked(True)
 
         self.button_escort = QPushButton("Escort")
         self.button_escort.setObjectName("ship_list_button_escort")
@@ -140,6 +141,8 @@ class ShipListPanel(QFrame):
         self.ship_list_scroll_layout.setSpacing(0)
         self.ship_list_scroll_layout.setContentsMargins(0, 0, 0, 0)
 
+        self.ship_selection_group = QButtonGroup(self)
+        self.ship_selection_group.setExclusive(False)
         self.create_ship_list_items()
 
         self.ship_list_container.setLayout(self.ship_list_scroll_layout)
@@ -150,7 +153,25 @@ class ShipListPanel(QFrame):
     def create_ship_list_items(self):
         for ship in self.ship_data["ships"]:
             ship_item = ShipListItem(ship)
+
+            self.ship_selection_group.addButton(ship_item)
+
+            ship_item.clicked.connect(
+                lambda checked=False, button=ship_item:
+                self.handle_ship_selection(button)
+            )
+
             self.ship_list_scroll_layout.addWidget(ship_item)
+
+    def handle_ship_selection(self, selected_button):
+        for button in self.ship_selection_group.buttons():
+            if button != selected_button:
+                button.setChecked(False)
+
+        if selected_button.isChecked():
+            self.ship_selected.emit(selected_button.ship["id"])
+        else:
+            self.ship_selected.emit("")
     
 
 class ShipListItem(QPushButton):
@@ -177,58 +198,16 @@ class ShipListItem(QPushButton):
 
         # Icon container
         self.icon_container = QWidget()
-        self.icon_container.setFixedSize(45, 40)
+        self.icon_container.setFixedSize(50, 40)
 
         self.icon_layout = QGridLayout(self.icon_container)
         self.icon_layout.setContentsMargins(0, 0, 0, 0)
 
-        # Main icon
-        self.main_icon = QLabel()
-        self.main_icon.setFixedSize(40, 40)
-        self.main_icon.setAlignment(Qt.AlignCenter)
+        self.main_icon = self.create_ship_image(40, self.ship["main_icon"], QColor("#FFFFFF"))
+        self.sub_icon = self.create_ship_image(20, self.ship["sub_icon"], QColor(self.ship["sub_icon_color"]))
 
-        main_pixmap = QPixmap(self.ship["main_icon"])
-
-        painter = QPainter(main_pixmap)
-        painter.setCompositionMode(QPainter.CompositionMode_SourceIn)
-        painter.fillRect(main_pixmap.rect(), QColor("#FFFFFF"))
-        painter.end()
-
-        self.main_icon.setPixmap(
-            main_pixmap.scaled(
-                40, 40,
-                Qt.KeepAspectRatio,
-                Qt.SmoothTransformation
-            )
-        )
-
-        # Secondary icon
-        self.sub_icon = QLabel()
-        self.sub_icon.setObjectName("ship_list_item_sub_icon")
-        self.sub_icon.setFixedSize(12, 12)
-        self.sub_icon.setAlignment(Qt.AlignCenter)
-
-        sub_pixmap = QPixmap(self.ship["sub_icon"])
-
-        painter = QPainter(sub_pixmap)
-        painter.setCompositionMode(QPainter.CompositionMode_SourceIn)
-        painter.fillRect(sub_pixmap.rect(), QColor("#C5A66A"))
-        painter.end()
-
-        self.sub_icon.setPixmap(
-            sub_pixmap.scaled(
-                12, 12,
-                Qt.KeepAspectRatio,
-                Qt.SmoothTransformation
-            )
-        )
-
-        # Overlay both icons
-        self.icon_layout.addWidget(self.main_icon, 0, 0)
-        self.icon_layout.addWidget(
-            self.sub_icon, 0, 0,
-            Qt.AlignRight | Qt.AlignTop
-        )
+        self.icon_layout.addWidget(self.main_icon, 0, 0, Qt.AlignLeft)
+        self.icon_layout.addWidget(self.sub_icon, 0, 0, Qt.AlignRight | Qt.AlignTop)
 
         # Ship information
         self.info_layout = QVBoxLayout()
@@ -244,3 +223,25 @@ class ShipListItem(QPushButton):
         #self.main_layout.addWidget(self.ship_image)
         self.main_layout.addWidget(self.icon_container)
         self.main_layout.addLayout(self.info_layout)
+
+    def create_ship_image(self, size, ship_image_path, colour: QColor):
+        ship_icon = QLabel()
+        ship_icon.setFixedSize(size, size)
+        ship_icon.setAlignment(Qt.AlignCenter)
+
+        pixmap = QPixmap(ship_image_path)
+
+        painter = QPainter(pixmap)
+        painter.setCompositionMode(QPainter.CompositionMode_SourceIn)
+        painter.fillRect(pixmap.rect(), colour)
+        painter.end()
+
+        ship_icon.setPixmap(
+            pixmap.scaled(
+                size, size,
+                Qt.KeepAspectRatio,
+                Qt.SmoothTransformation
+            )
+        )
+
+        return ship_icon
