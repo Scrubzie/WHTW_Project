@@ -32,6 +32,7 @@ class Sidebar(QFrame):
         topbar = QHBoxLayout()
 
         self.logo = QLabel()
+        self.logo.setObjectName("logo_image")
         pixmap = QPixmap("assets\\images\\icon.png")
 
         self.logo.setPixmap(

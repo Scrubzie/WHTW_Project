@@ -1,5 +1,5 @@
 QWidget {
-    background-color: #111B27;
+    background-color: transparent;
 }
 
 QMainWindow {
@@ -31,7 +31,8 @@ QPushButton:checked {
 
 /* Left sidebar */
 #sidebar {
-    background-color: #111B27;
+    /* background-color: #111B27; */
+    background: qlineargradient(x1:0, y1:0, x2: 0, y2:1, stop:0 #162332, stop:1 #111c29);
     border-right: 1px solid #26384b;
 }
 
@@ -42,6 +43,7 @@ QPushButton:checked {
 
 #version {
     color: #94A3B8;
+    background-color: transparent;
     font-size: 9px;
 }
 
@@ -49,6 +51,11 @@ QPushButton:checked {
     font-size: 15px;
     font-weight: bold;
     color: #60A5FA;
+    background-color: transparent;
+}
+
+#logo_image {
+    background-color: transparent;
 }
 
 #footer {
@@ -66,9 +73,14 @@ QPushButton:checked {
     border-radius: 6px;
 }
 
-#ship_list_panel_background {
-    background-color: #111c29;
+#ship_list_panel {
+    /* background-color: #111c29; */
+    background: qlineargradient(x1:0, y1:0, x2: 0, y2:1, stop:0 #162332, stop:1 #111c29);
     border: 1px solid #26384b;
+    border-radius: 6px;
+}
+
+#ship_list_container {
     border-radius: 6px;
 }
 
@@ -76,10 +88,16 @@ QPushButton:checked {
     background-color: transparent;
 }
 
+#ship_scroll_area {
+    background-color: #111C29;
+    border: 1px solid #26384B;
+    border-radius: 6px;
+}
+
 QPushButton#ship_list_item {
     background-color: transparent;
     border: none;
-    border-bottom: 1px solid #293747;
+    border-radius: 0px;
     text-align: left;
 }
 
@@ -90,4 +108,34 @@ QPushButton#ship_list_item:hover {
 QPushButton#ship_list_item:checked {
     background-color: #183B38;
     border: 1px solid #C5A66A;
+}
+
+QScrollBar:vertical {
+    background-color: #111C29;
+    width: 8px;
+    margin: 0px;
+    border: none;
+}
+
+QScrollBar::handle:vertical {
+    background-color: #34465F;
+    min-height: 30px;
+    border-radius: 3px;
+}
+
+QScrollBar::handle:vertical:hover {
+    background-color: #526780;
+}
+
+/* Remove scroll bar arrows */
+QScrollBar::add-line:vertical,
+QScrollBar::sub-line:vertical {
+    height: 0px;
+    border: none;
+}
+
+/* Remove scroll bar background */
+QScrollBar::add-page:vertical,
+QScrollBar::sub-page:vertical {
+    background: transparent;
 }
