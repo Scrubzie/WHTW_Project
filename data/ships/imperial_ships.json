@@ -4,9 +4,11 @@
   "ships": [
     {
       "id": "imperial_escort_sword",
-      "name": "Sword-Class Frigate",
+      "name": "Sword Frigate",
       "class": "Escort",
       "points": 35,
+      "main_icon": "assets/images/spear_black.png",
+      "sub_icon": "assets/images/ordance_black.png",
 
       "stats": {
         "hits": 2,
@@ -41,9 +43,11 @@
     },
     {
       "id": "imperial_escort_firestorm",
-      "name": "Firestorm-Class Frigate",
+      "name": "Firestorm Frigate",
       "class": "Escort",
       "points": 40,
+      "main_icon": "assets/images/spear_black.png",
+      "sub_icon": "assets/images/ordance_black.png",
 
       "stats": {
         "hits": 2,
