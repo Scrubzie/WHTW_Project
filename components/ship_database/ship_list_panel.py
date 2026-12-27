@@ -19,11 +19,12 @@ class ShipListPanel(QFrame):
 
     ship_selected = Signal(str)
 
-    def __init__(self):
+    def __init__(self, ship_data):
         super().__init__()
         self.setObjectName("ship_list_panel")
+        self.ship_data = ship_data
 
-        self.init_data()
+        #self.init_data()
         self.init_ui()
 
     def init_data(self):
@@ -220,7 +221,6 @@ class ShipListItem(QPushButton):
         self.info_layout.addWidget(self.ship_class)
 
         # Assemble
-        #self.main_layout.addWidget(self.ship_image)
         self.main_layout.addWidget(self.icon_container)
         self.main_layout.addLayout(self.info_layout)
 

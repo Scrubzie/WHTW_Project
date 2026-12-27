@@ -67,8 +67,8 @@ QPushButton:checked {
     color: #080e16;
 }
 
-#ship_dossier_panel_background {
-    background-color: #111c29;
+#ship_dossier_panel {
+    background: qlineargradient(x1:0, y1:0, x2: 0, y2:1, stop:0 #162332, stop:1 #111c29);
     border: 1px solid #26384b;
     border-radius: 6px;
 }
@@ -138,4 +138,15 @@ QScrollBar::sub-line:vertical {
 QScrollBar::add-page:vertical,
 QScrollBar::sub-page:vertical {
     background: transparent;
+}
+
+#ship_dossier_header_title {
+    font-size: 18px;
+    font-weight: bold;
+    color: #C5A66A;
+}
+
+#header_divider {
+    background-color: #26384b;
+    border: none;
 }
