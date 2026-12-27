@@ -108,6 +108,22 @@ class ShipListPanel(QFrame):
         self.button_battleship.setObjectName("ship_list_button_battleship")
         self.button_battleship.setCheckable(True)
 
+        self.button_all.clicked.connect(
+            lambda: self.filter_ships(None)
+        )
+
+        self.button_escort.clicked.connect(
+            lambda: self.filter_ships("Escort")
+        )
+
+        self.button_cruiser.clicked.connect(
+            lambda: self.filter_ships("Cruiser")
+        )
+
+        self.button_battleship.clicked.connect(
+            lambda: self.filter_ships("Battleship")
+        )
+
     def create_filter_buttons_layout(self):
         self.buttons_container = QHBoxLayout()
 
@@ -151,8 +167,12 @@ class ShipListPanel(QFrame):
 
         self.ship_list_scroll_layout.addStretch()
 
-    def create_ship_list_items(self):
-        for ship in self.ship_data["ships"]:
+    def create_ship_list_items(self, ships=None):
+
+        if ships is None:
+            ships = self.ship_data["ships"]
+
+        for ship in ships:
             ship_item = ShipListItem(ship)
 
             self.ship_selection_group.addButton(ship_item)
@@ -163,6 +183,8 @@ class ShipListPanel(QFrame):
             )
 
             self.ship_list_scroll_layout.addWidget(ship_item)
+        
+        self.ship_list_scroll_layout.addStretch()
 
     def handle_ship_selection(self, selected_button):
         for button in self.ship_selection_group.buttons():
@@ -170,9 +192,39 @@ class ShipListPanel(QFrame):
                 button.setChecked(False)
 
         if selected_button.isChecked():
-            self.ship_selected.emit(selected_button.ship["id"])
+            self.selected_ship_id = selected_button.ship["id"]
+            self.ship_selected.emit(self.selected_ship_id)
         else:
+            self.selected_ship_id = None
             self.ship_selected.emit("")
+
+    def filter_ships(self, ship_class=None):
+        if ship_class is None:
+            filtered_ships = self.ship_data["ships"]
+
+        else:
+            filtered_ships = [
+                ship for ship in self.ship_data["ships"]
+                if ship["class"] == ship_class
+            ]
+
+        # Deselect current ship
+        if self.selected_ship_id:
+            self.selected_ship_id = None
+            self.ship_selected.emit("")
+
+        # Clear existing list
+        while self.ship_list_scroll_layout.count():
+            item = self.ship_list_scroll_layout.takeAt(0)
+
+            widget = item.widget()
+
+            if widget:
+                self.ship_selection_group.removeButton(widget)
+                widget.deleteLater()
+
+        # Populate filtered list
+        self.create_ship_list_items(filtered_ships)
     
 
 class ShipListItem(QPushButton):
