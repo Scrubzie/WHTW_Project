@@ -24,12 +24,7 @@ class ShipListPanel(QFrame):
         self.setObjectName("ship_list_panel")
         self.ship_data = ship_data
 
-        #self.init_data()
         self.init_ui()
-
-    def init_data(self):
-        with open("data/ships/imperial_ships.json", "r") as file:
-            self.ship_data = json.load(file)
 
     # UI Initialisation
 
