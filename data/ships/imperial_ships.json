@@ -3,6 +3,86 @@
   "factionId": "imperium",
   "ships": [
     {
+      "id": "imperial_escort_cobra",
+      "name": "Cobra Destroyer",
+      "class": "Escort",
+      "points": 30,
+      "main_icon": "assets/images/destroyer_black.png",
+      "sub_icon": "assets/images/torpedo_black.png",
+      "sub_icon_color": "#C5A66A",
+
+      "stats": {
+        "hits": 2,
+        "speed": 35,
+        "turn": 90,
+        "shields": 1,
+        "armour": {
+          "prow": 4,
+          "port": 4,
+          "starboard": 4,
+          "stern": 4
+        },
+        "turrets": 1
+      },
+
+      "weapons": [
+        {
+          "hardpointId": "mount_1",
+          "mountId": "prow_weapon_mount",
+          "weaponId": "torpedo_light_launcher"
+        },
+        {
+          "hardpointId": "mount_2",
+          "mountId": "dorsal_turret",
+          "weaponId": "macro_light_battery"
+        }
+      ],
+
+      "specialRules": [
+        "escort"
+      ]
+    },
+    {
+      "id": "imperial_escort_cobra_widowmaker",
+      "name": "Cobra Widowmaker Destroyer",
+      "class": "Escort",
+      "points": 30,
+      "main_icon": "assets/images/destroyer_black.png",
+      "sub_icon": "assets/images/radar_black.png",
+      "sub_icon_color": "#55C7D9",
+
+      "stats": {
+        "hits": 2,
+        "speed": 35,
+        "turn": 90,
+        "shields": 1,
+        "armour": {
+          "prow": 4,
+          "port": 4,
+          "starboard": 4,
+          "stern": 4
+        },
+        "turrets": 1
+      },
+
+      "weapons": [
+        {
+          "hardpointId": "mount_1",
+          "mountId": "prow_weapon_mount",
+          "weaponId": "torpedo_light_launcher"
+        },
+        {
+          "hardpointId": "mount_2",
+          "mountId": "dorsal_turret",
+          "weaponId": "sensor_array"
+        }
+      ],
+
+      "specialRules": [
+        "escort"
+      ]
+    },
+    {
       "id": "imperial_escort_sword",
       "name": "Sword Frigate",
       "class": "Escort",

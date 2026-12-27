@@ -13,6 +13,30 @@
       "type": "lance",
       "strength": 1,
       "range": 30
+    },
+    {
+      "id": "macro_light_battery",
+      "name": "Light Macro Battery",
+      "type": "gunnery",
+      "strength": 1,
+      "range": 30
+    },
+    {
+      "id": "torpedo_light_launcher",
+      "name": "Light Torpedo Launcher",
+      "type": "torpedo",
+      "strength": 2,
+      "range": 30
+    },
+    {
+      "id": "sensor_array",
+      "name": "Sensor Array",
+      "type": "utility",
+      "strength": 0,
+      "range": 60,
+      "traits": [
+        "sensor"
+      ]
     }
   ]
 }
