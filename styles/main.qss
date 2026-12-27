@@ -150,3 +150,9 @@ QScrollBar::sub-page:vertical {
     background-color: #26384b;
     border: none;
 }
+
+#ship_dossier_content {
+    background-color: #111C29;
+    border: 1px solid #26384B;
+    border-radius: 6px;
+}

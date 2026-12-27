@@ -10,6 +10,7 @@
       "main_icon": "assets/images/destroyer_black.png",
       "sub_icon": "assets/images/torpedo_black.png",
       "sub_icon_color": "#C5A66A",
+      "image": "assets/images/SwordClass.png",
 
       "stats": {
         "hits": 2,
@@ -50,6 +51,7 @@
       "main_icon": "assets/images/destroyer_black.png",
       "sub_icon": "assets/images/radar_black.png",
       "sub_icon_color": "#55C7D9",
+      "image": "assets/images/SwordClass.png",
 
       "stats": {
         "hits": 2,
@@ -90,6 +92,7 @@
       "main_icon": "assets/images/spear_black.png",
       "sub_icon": "assets/images/ordance_black.png",
       "sub_icon_color": "#C5A66A",
+      "image": "assets/images/SwordClass.png",
 
       "stats": {
         "hits": 2,
@@ -130,6 +133,7 @@
       "main_icon": "assets/images/spear_black.png",
       "sub_icon": "assets/images/lance_black.png",
       "sub_icon_color": "#A96868",
+      "image": "assets/images/FirestormClass.png",
 
       "stats": {
         "hits": 2,

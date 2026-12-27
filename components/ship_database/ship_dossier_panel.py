@@ -18,28 +18,30 @@ class ShipDossierPanel(QFrame):
     def create_widgets(self):
         self.create_header_widgets()
         self.create_ship_info_header_widgets()
-        self.create_ship_info_widgets()
-        
-        pass
 
     def create_layouts(self):
         self.main_layout = QVBoxLayout(self)
         self.main_layout.setContentsMargins(15, 15, 15, 10)
         self.main_layout.setSpacing(12)
-
-        self.ship_info_layout = QVBoxLayout()
+        self.content_stack = QStackedWidget()
+        self.create_no_ship_page()
+        self.create_ship_info()
 
         # Create Layouts
         self.create_header_layout()
         self.create_header_divider()
         self.create_ship_info_header_layout()
-        self.create_ship_image_widgets()
+
+        # Assembling Content Stack
+        self.content_stack.addWidget(self.no_ship_page)
+        self.content_stack.addWidget(self.ship_info_page)
 
         # Assemble Layouts
         self.main_layout.addLayout(self.header_layout)
         self.main_layout.addWidget(self.header_divider)
-        self.main_layout.addLayout(self.ship_info_layout)
-        self.main_layout.addWidget(self.ship_image)
+        self.main_layout.addLayout(self.ship_info_header_layout)
+        self.main_layout.addWidget(self.content_stack)
+        
         self.main_layout.addStretch()
 
     # Header
@@ -90,7 +92,7 @@ class ShipDossierPanel(QFrame):
         self.ship_class_label.setObjectName("ship_class_label")
 
     def create_ship_info_header_layout(self):
-        self.ship_info_layout = QHBoxLayout()
+        self.ship_info_header_layout = QHBoxLayout()
 
         # Left side
         self.ship_details_layout = QVBoxLayout()
@@ -98,36 +100,36 @@ class ShipDossierPanel(QFrame):
         self.ship_details_layout.addWidget(self.ship_points_label)
 
         # Right side
-        self.ship_info_layout.addLayout(self.ship_details_layout)
-        self.ship_info_layout.addStretch()
-        self.ship_info_layout.addWidget(self.ship_class_label)
+        self.ship_info_header_layout.addLayout(self.ship_details_layout)
+        self.ship_info_header_layout.addStretch()
+        self.ship_info_header_layout.addWidget(self.ship_class_label)
 
-    def create_ship_info_widgets (self):
-        pass
+    # Ship info
+    def create_ship_info (self):
+        self.ship_info_page = QFrame()
+        self.ship_info_page.setObjectName("ship_dossier_content")
 
-    # Ship image
-    def create_ship_image_widgets(self):
+        self.ship_info_layout = QVBoxLayout()
+        self.ship_info_page.setLayout(self.ship_info_layout)
+
         self.ship_image = QLabel()
         self.ship_image.setObjectName("ship_image")
-
         self.ship_image.setAlignment(Qt.AlignLeft)
+        self.ship_image.setFixedSize(350, 350)
 
-        pixmap = QPixmap("assets/images/SwordClass.png")
-
-        self.ship_image.setPixmap(
-            pixmap.scaled(
-                600,
-                350,
-                Qt.KeepAspectRatio,
-                Qt.SmoothTransformation
-            )
-        )
+        self.ship_info_layout.addWidget(self.ship_image)
 
     # Called by ShipDatabase (Parent)
     def set_ship(self, ship_id):
 
         if not ship_id:
-            return
+            self.content_stack.setCurrentWidget(self.no_ship_page)
+            self.ship_name_label.setText("")
+            self.ship_points_label.setText("")
+            self.ship_class_label.setText("")
+        else:
+            self.content_stack.setCurrentWidget(self.ship_info_page)
+
 
         ship = next(
             (ship for ship in self.ship_data["ships"]
@@ -141,4 +143,27 @@ class ShipDossierPanel(QFrame):
         self.ship_name_label.setText(ship["name"])
         self.ship_points_label.setText(f'{ship["points"]} POINTS')
         self.ship_class_label.setText(ship["class"])
+        pixmap = QPixmap(ship["image"])
+
+        if not pixmap.isNull():
+            self.ship_image.setPixmap(
+                pixmap.scaled(
+                    self.ship_image.size(),
+                    Qt.KeepAspectRatio,
+                    Qt.SmoothTransformation
+                )
+            )
+        else:
+            self.ship_image.clear()
+
+    def create_no_ship_page(self):
+        self.no_ship_page = QFrame()
+        self.no_ship_page.setObjectName("ship_dossier_content")
+
+        layout = QVBoxLayout(self.no_ship_page)
+
+        placeholder = QLabel("SELECT A VESSEL TO VIEW ITS DOSSIER")
+        placeholder.setAlignment(Qt.AlignCenter)
+
+        layout.addWidget(placeholder)
     
