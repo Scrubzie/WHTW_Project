@@ -141,7 +141,7 @@ class ShipDossierPanel(QFrame):
             return
 
         self.ship_name_label.setText(ship["name"])
-        self.ship_points_label.setText(f'{ship["points"]} POINTS')
+        self.ship_points_label.setText(f'{ship["points"]} Points')
         self.ship_class_label.setText(ship["class"])
         pixmap = QPixmap(ship["image"])
 

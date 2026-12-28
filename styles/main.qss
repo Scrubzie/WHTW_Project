@@ -156,3 +156,15 @@ QScrollBar::sub-page:vertical {
     border: 1px solid #26384B;
     border-radius: 6px;
 }
+
+#ship_name_label {
+    font-size: 20px;
+    font-weight: bold;
+    color: #E6EAF0;
+}
+
+#ship_points_label, #ship_class_label {
+    font-size: 12px;
+    font-weight: bold;
+    color: #94A3B8;
+}
