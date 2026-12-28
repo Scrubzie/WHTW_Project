@@ -1,7 +1,7 @@
 from PySide6.QtWidgets import QHBoxLayout, QWidget, QVBoxLayout, QListWidget, QLabel, QFrame, QStackedWidget
 
 from PySide6.QtCore import Qt, Signal
-from PySide6.QtGui import QPixmap, QPainter, QColor
+from PySide6.QtGui import QPixmap, QPainter, QColor, QPainterPath
 
 class ShipDossierPanel(QFrame):
     def __init__(self, ship_data):
@@ -110,11 +110,14 @@ class ShipDossierPanel(QFrame):
         self.ship_info_page.setObjectName("ship_dossier_content")
 
         self.ship_info_layout = QVBoxLayout()
+        self.ship_info_layout.setContentsMargins(0, 0, 0, 0)
+        self.ship_info_layout.setSpacing(0)
+        self.ship_info_layout.setAlignment(Qt.AlignTop | Qt.AlignLeft)
         self.ship_info_page.setLayout(self.ship_info_layout)
 
-        self.ship_image = QLabel()
+        self.ship_image = RoundedImageLabel(radius=4)
         self.ship_image.setObjectName("ship_image")
-        self.ship_image.setAlignment(Qt.AlignLeft)
+        self.ship_image.setAlignment(Qt.AlignLeft | Qt.AlignTop)
         self.ship_image.setFixedSize(350, 350)
 
         self.ship_info_layout.addWidget(self.ship_image)
@@ -166,4 +169,46 @@ class ShipDossierPanel(QFrame):
         placeholder.setAlignment(Qt.AlignCenter)
 
         layout.addWidget(placeholder)
-    
+
+
+class RoundedImageLabel(QLabel):
+    def __init__(self, radius=10, parent=None):
+        super().__init__(parent)
+        self.radius = radius
+
+    def setPixmap(self, pixmap):
+        self.original_pixmap = pixmap
+        super().setPixmap(pixmap)
+        self.update()
+
+    def paintEvent(self, event):
+        if not hasattr(self, "original_pixmap"):
+            return
+
+        if self.original_pixmap.isNull():
+            return
+
+        painter = QPainter(self)
+        painter.setRenderHint(QPainter.Antialiasing)
+        painter.setRenderHint(QPainter.SmoothPixmapTransform)
+
+        path = QPainterPath()
+        path.addRoundedRect(
+            self.rect(),
+            self.radius,
+            self.radius
+        )
+
+        painter.setClipPath(path)
+
+        scaled = self.original_pixmap.scaled(
+            self.size(),
+            Qt.KeepAspectRatio,
+            Qt.SmoothTransformation
+        )
+
+        painter.drawPixmap(
+            0,
+            0,
+            scaled
+        )

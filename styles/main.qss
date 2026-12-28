@@ -69,14 +69,14 @@ QPushButton:checked {
 
 #ship_dossier_panel {
     background: qlineargradient(x1:0, y1:0, x2: 0, y2:1, stop:0 #162332, stop:1 #111c29);
-    border: 1px solid #26384b;
+    border: 1px solid #47D4AF37;
     border-radius: 6px;
 }
 
 #ship_list_panel {
     /* background-color: #111c29; */
     background: qlineargradient(x1:0, y1:0, x2: 0, y2:1, stop:0 #162332, stop:1 #111c29);
-    border: 1px solid #26384b;
+    border: 1px solid #47D4AF37;
     border-radius: 6px;
 }
 
@@ -141,13 +141,13 @@ QScrollBar::sub-page:vertical {
 }
 
 #ship_dossier_header_title {
-    font-size: 18px;
+    font-size: 14px;
     font-weight: bold;
     color: #C5A66A;
 }
 
 #header_divider {
-    background-color: #26384b;
+    background-color: #47D4AF37;
     border: none;
 }
 
@@ -160,7 +160,7 @@ QScrollBar::sub-page:vertical {
 #ship_name_label {
     font-size: 20px;
     font-weight: bold;
-    color: #E6EAF0;
+    color: #ffc653;
 }
 
 #ship_points_label, #ship_class_label {
